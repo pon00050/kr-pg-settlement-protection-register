@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method, limits, corrections and disclosure | PG Settlement Money Register · PG 정산자금 공시 현황</title>
+<meta name="description" content="How the register was built, what it cannot show, corrections, and the author&#x27;s disclosure.">
+<link rel="canonical" href="https://pon00050.github.io/kr-pg-settlement-protection-register/about.html"><meta property="og:title" content="Method, limits, corrections and disclosure"><meta property="og:description" content="How the register was built, what it cannot show, corrections, and the author&#x27;s disclosure.">
+<meta name="author" content="Jisoo Yi">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://pon00050.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><header><a class="name" href="index.html">PG Settlement Money Register · PG 정산자금 공시 현황</a><nav><a href="index.html">Overview · 개요</a><a href="rule.html">The rule · 법규</a><a href="register.html">Register · 공시 현황</a><a href="about.html" class=here>Method &amp; limits · 방법과 한계</a></nav></header>
+<main>
+<h1>Method, limits, corrections and disclosure</h1>
+<h2 id="method">Method</h2>
+<ul><li><strong>Which firms.</strong> The starting list is the FSS registry of electronic-finance operators (2026-10-20), which lists 192 PGs. On 2026-11-04 each firm's own website was searched for a settlement-money notice, and 53 notices were found. On 2026-12-10 two more were found (㈜카카오, 주식회사 이동의즐거움), confirmed against the registry by registration and business number.</li>
+<li><strong>Reading.</strong> On 2026-12-17 every known notice was read again: first by script (one request per second, no logins), then in a browser for pages that need one. A row is accepted only if the page names the firm. Two controls ran first: one notice with a known answer had to match, and a nonsense word had to be absent from every page.</li>
+<li><strong>Fields.</strong> Only what the notice states: custodian (정산자금관리기관), method, stated share, as-of date, title and link. Values are quoted as written, including wording such as "일정 비율 이상". Nothing is inferred, graded or scored, and no notice text is republished.</li>
+<li><strong>Counts</strong> on the overview are computed by the build script and recomputed from the CSV by <code>code/verify_public.py</code>.</li>
+<li><strong>Law texts</strong> are read through the law.go.kr Open API and cited by MST number and article.</li></ul>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>Not a census.</strong> The register holds the notices found, not all 192 registered PGs. The web searches used to find notices failed their own controls, so a firm's absence here proves nothing. Firms are never listed for not publishing.</li>
+<li><strong>One reading date.</strong> Notices change monthly at some firms. A notice stating an older as-of date may have a newer one elsewhere on the same site.</li>
+<li><strong>Before the new law.</strong> Every dated notice read was posted before 2026-12-17; undated ones may be from the same period. Shares of 30% or wording such as "일정 비율" come from the interim guideline period and are shown as stated.</li>
+<li><strong>Pages needing a browser.</strong> Some notices load only in a browser, or sit behind a list without a stable link. Their rows link to the firm's notice list or home page. One notice body is an image; its fields were transcribed on 2026-11-04, and on 2026-12-17 the image was confirmed byte-identical.</li>
+<li><strong>Rules still moving.</strong> The FSC's 전자금융감독규정 amendment was not found on law.go.kr on 2026-12-17. It sets the report form and the disclosure method, and may change where these notices are published.</li>
+<li><strong>Not re-read:</strong> 5 firms (listed on the register page).</li></ul>
+<h2 id="corrections">Corrections</h2>
+<p>Errors are fixed on the page and logged here with the date, what was wrong and what it now says.</p>
+<ul><li>2026-12-17: first release. Before release, the reading of 2026-11-04 was superseded: rows whose page could not be read on 2026-12-17 are shown without values, and one notice earlier described as internally inconsistent is now shown with both of its statements as written, without a label.</li></ul>
+<h2 id="disclosure">Disclosure</h2>
+<p><strong>Who wrote this.</strong> Jisoo Yi, an independent researcher working on public-sector financial accountability. Unpaid, no sponsor; no firm or public body reviewed or paid for it.</p>
+<p><strong>Possible conflicts.</strong> The author is exploring work in this sector, which may include roles at, or services to, firms named in this register. Every row links to the firm's own notice so that anyone can check it, and corrections are logged publicly.</p>
+<p><strong>How AI was used.</strong> Reading the pages, running the scripts and drafting were assisted by Claude (Anthropic). Each row was read with controls, changed rows were reviewed, and the author approved the published text. Scheduled checks of the law texts and the notices are being set up; any update they propose is published only after the author reviews and approves it.</p>
+<p><strong>Visit counts.</strong> Page visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, an open-source counter that sets no cookies and does not identify individual visitors. It keeps only totals: pages viewed, referring site, and summaries of browser, screen size and country.</p>
+<p><strong>What it does not claim.</strong> No statement about any firm's compliance, no rating, no legal advice, no investment advice.</p>
+<h1 id="ko">한국어</h1>
+<h2 id="ko-method">방법</h2>
+<ul><li>금융감독원 전자금융업 등록 현황(2026-10-20, PG 192곳)에서 출발해 2026-11-04 각 회사 홈페이지에서 정산자금 공시 53건을 찾았고, 2026-12-10에 2건을 추가로 찾아 등록번호와 사업자번호로 확인했습니다.</li>
+<li>2026-12-17에 알려진 모든 공시를 다시 읽었습니다(스크립트 1초 1건, 로그인 없음, 필요 시 브라우저). 페이지에 해당 회사명이 있어야 채택하며, 정답을 아는 공시와 무의미 단어로 대조 검사를 먼저 실행했습니다.</li>
+<li>공시에 적힌 정산자금관리기관, 관리방법, 비율, 기준일, 제목, 링크만 원문대로 기록합니다. 추정·평가·점수화하지 않으며 공시 본문을 옮겨 싣지 않습니다.</li></ul>
+<h2 id="ko-limits">한계</h2>
+<ul><li>등록된 PG 전체가 아니라 찾은 공시만 담았습니다. 여기 없다는 사실은 아무것도 증명하지 않습니다.</li>
+<li>확인일은 하나입니다. 매월 새 공시를 올리는 회사도 있습니다.</li>
+<li>날짜가 있는 공시는 모두 2026-12-17 이전 게시분이며, 날짜 없는 공시도 같은 시기일 수 있습니다. 30%나 '일정 비율' 같은 표현은 가이드라인 시기의 원문 그대로입니다.</li>
+<li>전자금융감독규정 개정안은 2026-12-17 현재 국가법령정보센터에서 확인되지 않았습니다.</li></ul>
+<h2 id="ko-disclosure">공개</h2>
+<p>독립 연구자 이지수(Jisoo Yi)가 무보수로 작성했으며 후원자가 없습니다. 작성자는 이 분야의 일을 모색하고 있으며, 여기에는 이 목록에 나오는 회사에서의 근무나 그 회사에 대한 서비스가 포함될 수 있습니다. 모든 행은 회사 공시 원문에 연결되며 정정은 공개적으로 기록합니다. 조사·스크립트 실행·초안 작성에 Claude(Anthropic)의 도움을 받았고, 게시 문장은 작성자가 승인합니다. 방문은 쿠키를 쓰지 않는 GoatCounter로 합계만 셉니다. 법령 준수 판단, 등급, 법률·투자 자문을 제공하지 않습니다.</p>
+<p class="meta">Firms' notices read 2026-12-17. Law texts read 2026-12-17. · 공시 확인일 2026-12-17, 법령 확인일 2026-12-17.</p></main>
+<footer>Jisoo Yi, independent researcher. Text and data CC BY 4.0, code MIT. Not legal advice. · 법률 자문이 아닙니다.
+Source and history: <a href="https://github.com/pon00050/kr-pg-settlement-protection-register">github.com/pon00050/kr-pg-settlement-protection-register</a>.
+Fingerprints of every file: <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Corrections: <a href="about.html#corrections">about.html#corrections</a>.</footer></body></html>
